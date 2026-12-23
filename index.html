@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORMA — магазин одежды и обуви</title><style>*{box-sizing:border-box}
+:root{--blue:#254deb;--border:#e0e4eb;--muted:#636d80}
+body{margin:0;background:#f4f6fa;color:#192034;font:15px/1.45 'Segoe UI',sans-serif}
+button,input,select,.outline{color:inherit;font:inherit;border:0;background:white;cursor:pointer;border-radius:10px}
+button,.outline,.bar,nav,.row,h2,.choices,.line,.logo,.swap,.spec b{display:flex;align-items:center;gap:10px}
+button,.outline{justify-content:center;padding:10px 15px;font-weight:600}
+button:hover,.outline:hover,.chosen{background:#edf1ff;color:var(--blue)}
+button:disabled{opacity:.42;cursor:default}
+.wrap{width:min(1080px,94%);margin:auto}
+header{background:white;border-bottom:1px solid var(--border)}
+.bar{min-height:74px}
+.logo{font-size:23px;letter-spacing:-1px;font-weight:900;margin-right:4%}
+.logo i{background:var(--blue);width:29px;height:26px;transform:skew(-22deg);clip-path:polygon(0 0,100% 0,100% 27%,0 27%,0 37%,80% 37%,80% 64%,0 64%,0 74%,40% 74%,40% 100%,0 100%)}
+nav button,#mode,#exit{font-size:14px;color:var(--muted);padding:10px}
+.active{color:var(--blue);background:#edf1ff}
+#mode{margin-left:auto}
+.icon{width:20px;height:20px}
+.row{justify-content:space-between}
+.title{margin:28px 0 22px}
+h1,h2,h3,p{margin:0}
+h1{font-size:32px;letter-spacing:-1.1px}
+h2{font-size:20px;letter-spacing:-.4px}
+h3,p{margin:15px 0}
+p,span,small,summary{color:var(--muted)}
+.outline,.choices button,input,select{border:1px solid #dce1ea;font-size:14px}
+section,dialog{background:white;border-radius:20px;padding:24px;border:1px solid var(--border);box-shadow:0 3px 8px #13214204}
+.pair,.grid,.login main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;position:relative}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px}
+.swap{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);background:var(--blue);color:white;width:48px;height:48px;justify-content:center;border-radius:50%;border:5px solid #f4f6fa}
+em{display:grid;place-items:center;width:29px;height:29px;border-radius:9px;color:var(--blue);background:#edf1ff;font:600 16px 'Segoe UI'}
+input,select{width:100%;padding:11px 12px;margin:16px 0;cursor:auto}
+select,summary{cursor:pointer}
+.pic{height:clamp(134px,19vh,200px);background:linear-gradient(125deg,#f6f7fa,#e9ecf2);position:relative;border-radius:13px;text-align:center}
+.pic svg{height:100%;max-width:95%}
+small{position:absolute;left:12px;top:10px;font-size:11px}
+.product{font-size:19px;padding:15px 0 10px}
+.spec{min-height:47px}
+.stock{margin-top:10px;border-top:1px solid var(--border);padding-top:15px}
+mark{background:#e2f7ef;color:#077755;padding:3px 9px;border-radius:8px;margin-left:6px}
+.minus{background:#fff0df;color:#a34c07}
+.choices{gap:6px;flex-wrap:wrap}
+.choices button{padding:7px 10px;min-width:36px}
+.choices .chosen{border-color:var(--blue)}
+.zero{text-decoration:line-through;color:#9399a8}
+.dot{display:block;width:21px;height:21px;border-radius:50%;box-shadow:inset 0 0 0 1px #0001}
+.choices .swatch{min-width:auto;padding:3px;border:2px solid transparent;border-radius:50%}
+.choices .on{border-color:var(--blue)}
+.total{display:flex;align-items:center;justify-content:space-between;margin:20px 0 36px}
+.total h2{margin-top:3px;font-size:23px}
+strong:not(.logo){color:var(--blue)}
+.primary{color:white;background:var(--blue);padding:15px 26px}
+.primary:hover{background:#173ac4;color:white}
+.warning{color:#ac4319}
+dialog{width:min(460px,94%);color:inherit}
+dialog::backdrop{background:#121c3a60}
+dialog .primary,form .primary{width:100%}
+label{display:block;margin-top:12px}
+label input,label select{margin:6px 0}
+form .primary,.tools{margin-top:20px}
+.line{padding:14px 0;gap:24px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.line div{flex:1}
+.export{margin-bottom:20px}
+.login .bar>:not(.logo),[hidden]{display:none}
+.login main{margin:8vh auto;width:min(940px,94%);gap:0;box-shadow:0 18px 50px #1220600f;border-radius:24px;overflow:hidden}
+.login section{border-radius:0;padding:40px;border:none}
+.welcome{background:linear-gradient(145deg,#172eaf,#456dff);color:white;display:flex;flex-direction:column;justify-content:space-between}
+.welcome h1{font-size:38px}
+.welcome p{color:white;margin-top:4px}
+.welcome svg{transform:rotate(-12deg);margin:30px 0}
+.login form p{font-size:13px}
+details{margin-top:16px}
+@media(max-width:980px){.bar{flex-wrap:wrap;padding:10px 0}nav{order:4;width:100%;overflow:auto}.grid{grid-template-columns:1fr 1fr}.sizes{flex-wrap:wrap}.pair section{padding:17px}.spec{font-size:14px}}
+@media(max-width:760px){.pair,.grid,.login main{grid-template-columns:100%}.swap,.welcome svg{display:none}.login section{padding:23px}.login main{margin:20px auto}.total,.line{flex-direction:column;align-items:stretch;gap:14px}.line button{align-self:start}h1,.welcome h1{font-size:24px}nav button,#exit,#mode,.outline{font-size:13px;padding:8px}.logo{font-size:18px;margin:0}.title{margin:15px 0}.product{font-size:16px}nav button .icon{display:none}nav{gap:1px}.spec{padding:5px 0}.choices button{min-width:31px;padding:6px}.bar{gap:3px}.tools{flex-wrap:wrap}}
+.cart{position:sticky;top:10px;z-index:2;margin-left:auto;box-shadow:0 6px 18px #204ec72b}
+.basketline{border-bottom:1px solid var(--border);padding:12px 0}
+.secondary{width:100%;margin-top:12px}
+.grid .choices button{flex-direction:column;gap:0;line-height:1.25;flex:1}
+.grid .choices br{display:none}
+.grid .choices b{font-size:12px;color:var(--muted)}
+.grid .choices{margin-top:auto}
+.grid section{display:flex;flex-direction:column}
+.grid section[hidden]{display:none}
+dialog{max-height:88dvh}
+@media(max-width:760px){
+ body:not(.login){padding-bottom:85px}
+ .bar{min-height:60px}
+ nav{position:fixed;bottom:0;left:0;z-index:5;justify-content:space-evenly;background:white;padding:7px 0 calc(7px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #1321420d}
+ nav button{display:flex;flex-direction:column;font-size:11px;gap:3px;padding:8px 5px;flex:1}
+ nav button .icon{display:block}
+ #mode,#exit{font-size:12px;padding:9px 5px;gap:3px}
+ input,select,.search{font-size:16px}
+ .cart{width:100%;top:6px;padding:12px}
+ .spec{flex-wrap:wrap}
+ .choices button{min-height:40px}
+ .choices .swatch{min-height:34px}
+ .title h1{font-size:21px}
+ .title .outline{font-size:12px}
+ .grid{gap:14px}
+ .grid section,dialog{padding:16px}
+ .pair{gap:12px}
+ .pair .pic{height:115px}
+ .pair select{margin:10px 0}
+ .line{gap:8px}
+ .login form p{font-size:12px}
+ .login .bar{padding-left:12px}
+}
+@media(min-width:540px) and (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:365px){#mode .icon,.title .icon{display:none}.logo i{width:20px;height:20px}#exit{font-size:11px}.product{font-size:14px}}
+</style></head>
+<body><header><div class="wrap bar"><strong class="logo"><i></i>FORMA</strong><nav></nav><button id="mode" onclick="settings()"></button><button id="exit" onclick="location.reload()">Выйти</button></div></header>
+<main class="wrap"></main><dialog></dialog><script>// Общие правила для браузера и Google Apps Script.
+const models = [
+  ['Кроссовки Pulse', 3000, 'shoe', ['Белый','Чёрный']],
+  ['Кроссовки Aero', 3400, 'runner', ['Синий','Чёрный','Белый']],
+  ['Кеды Base', 2700, 'low', ['Чёрный','Белый']],
+  ['Худи Cloud', 3900, 'hood', ['Серый','Синий']],
+  ['Футболка Core', 1500, 'tee', ['Зелёный','Белый']],
+  ['Свитшот Loop', 2600, 'sweat', ['Бежевый','Чёрный']],
+  ['Кеды Coast',3200,'low',['Синий','Зелёный']],
+  ['Кроссовки Nova',4600,'runner',['Красный','Серый']],
+  ['Кроссовки Trek',5200,'shoe',['Зелёный','Бежевый']],
+  ['Худи North',4300,'hood',['Сиреневый','Зелёный']],
+  ['Футболка Wave',1800,'tee',['Синий','Красный']],
+  ['Свитшот Rise',3300,'sweat',['Сиреневый','Серый']],
+  ['Футболка Air',2100,'tee',['Чёрный','Бежевый']],
+  ['Кеды Mono',2800,'low',['Красный','Бежевый']],
+  ['Кроссовки Sprint',4900,'runner',['Сиреневый','Зелёный']],
+  ['Худи Urban',4100,'hood',['Красный','Бежевый']]
+
+]
+function isShoe(art){return ["runner","shoe","low"].includes(art)}
+function seed(){
+  const stock = []
+  models.forEach(([name,price,art,colors],i)=>{
+    const sizes = isShoe(art) ? ['39','40','41','42','43','44'] : ['XS','S','M','L','XL']
+    colors.forEach((color,c)=>sizes.forEach((size,s)=>{
+      const qty = s===sizes.length-1 && c===0 ? 0 : (i+c+s)%5+1
+      stock.push({code:'F'+(i+1),sku:'F'+(i+1)+c+'-'+size,name,category:isShoe(art)?'Обувь':'Одежда',art,color,size,price,qty})
+    }))
+  })
+  const sales = ['F10-42','F40-M','F30-41','F50-L','F20-40','F60-S'].map((sku,i)=>({
+    order:'',id:String(1038-i),date:(16-i)+'.12.2026',sku,paid:stock.find(v=>v.sku===sku).price
+  }))
+  return {stock,sales,events:[]}
+}
+function exchange(db,id,sku,price,time){
+  const sale=db.sales.find(s=>s.id===id)
+  if(!sale) throw Error('Чек не найден')
+  if(db.events.some(e=>e.id===id)) throw Error('Обмен по этому чеку уже выполнен')
+  const a=db.stock.find(v=>v.sku===sale.sku), b=db.stock.find(v=>v.sku===sku)
+  if(!a || !b || a===b) throw Error('Выберите другой вариант товара')
+  if(!Number.isSafeInteger(a.qty+1) || !Number.isSafeInteger(a.qty) || a.qty<0 ||
+     !Number.isSafeInteger(sale.paid) || sale.paid<0) throw Error('Проверьте остаток возврата и сумму чека')
+  if(!Number.isSafeInteger(b.qty) || b.qty<1) throw Error('Нет в наличии')
+  if(price!==b.price || !Number.isInteger(price) || price<0) throw Error('Цена изменилась. Обновите данные')
+  const event={id,from:a.sku,to:b.sku,price,diff:price-sale.paid,time}
+  a.qty++
+  b.qty--
+  db.events.push(event)
+  return event
+}
+if(typeof module!=='undefined') module.exports={seed,exchange}
+</script><script>function initial(){
+  const db=seed()
+  db.users=[{login:'seller',role:'Продавец'},{login:'admin',role:'Администратор'}]
+  db.products=models.map(([name,price,art],i)=>({code:'F'+(i+1),name,price,art,category:isShoe(art)?'Обувь':'Одежда'}))
+
+  db.sales.forEach(s=>s.login='seller')
+  return db
+}
+function syncProducts(db){
+  db.stock.forEach(v=>Object.assign(v,db.products.find(p=>p.code===v.code)))
+}
+function applyAction(db,q,user,time=new Date().toISOString()){
+  if(!db.users.some(u=>u.login===user))throw Error('Войдите в систему')
+  if(q.action==='read')return ''
+  if(q.action==='order'){
+    if(!/^[a-f0-9]{24}$/.test(q.order)||!Array.isArray(q.items)||!q.items.length||q.items.length>50)throw Error('Проверьте корзину')
+    if(db.sales.some(s=>s.order===q.order))return 'Заказ уже сохранён'
+    const counts=new Map()
+    const first=Math.max(...db.sales.map(s=>Number(s.id)))+1
+    const lines=q.items.map(({sku,price},i)=>{
+      const v=db.stock.find(x=>x.sku===sku)
+      counts.set(sku,(counts.get(sku)||0)+1)
+      if(!v||!Number.isSafeInteger(v.qty)||v.qty<counts.get(sku))throw Error('Не хватает товара на складе. Обновите каталог.')
+      if(price!==v.price||!Number.isSafeInteger(price)||price<1)throw Error('Цена изменилась. Обновите каталог.')
+      return {order:q.order,id:String(first+i),date:time.slice(0,10).split('-').reverse().join('.'),sku,paid:price,login:user}
+    })
+    for(const line of lines)db.stock.find(v=>v.sku===line.sku).qty--
+    db.sales.unshift(...lines)
+    return 'Заказ оформлен'
+  }
+  if(q.action==='exchange'){
+    exchange(db,q.id,q.sku,q.price,time).login=user
+    return ''
+  }
+  if(user!=='admin')throw Error('Доступно только администратору')
+  const rows=q.text.replace(/^\uFEFF/,'').trimEnd().split(/\r?\n/)
+  if(rows.shift()!=='code;name;price')throw Error('Строка 1 — нужен заголовок code;name;price')
+  const errors=[]
+  let count=0
+  rows.forEach((line,i)=>{
+    const [code,name,val,...extra]=line.split(';').map(s=>s.trim())
+    const old=db.products.find(p=>p.code===code)
+    let reason=''
+    if(extra.length||!/^([A-Z][A-Z0-9-]{0,15})$/.test(code)||!name||!/^[А-Яа-яЁёA-Za-z0-9][А-Яа-яЁёA-Za-z0-9 .-]{0,49}$/.test(name)||!/^[1-9]\d{0,6}$/.test(val))reason='неверный код, название или цена'
+    else if(old&&q.action!=='edit')reason='код уже существует'
+    else if(db.products.some(p=>p!==old&&p.name.toLowerCase()===name.toLowerCase()))reason='название уже существует'
+    else if(q.action==='edit'&&!old)reason='код не найден'
+    if(reason){errors.push('Строка '+(i+2)+' — '+reason);return}
+    if(old)Object.assign(old,{name,price:+val})
+    else db.products.push({code,name,price:+val,art:'shoe',category:'Обувь'})
+    count++
+  })
+  syncProducts(db)
+  return ['Сохранено записей: '+count,...errors].join('\n')
+}
+function report(db,start,end){
+  if(!start||!end||start>end)throw Error('Проверьте даты')
+  const rows={}
+  function add(day,type){
+    if(day<start||day>end)return
+    if(!rows[day])rows[day]=[0,0]
+    rows[day][0]++
+    rows[day][1]+=type
+  }
+  db.sales.forEach(s=>add(s.date.split('.').reverse().join('-'),0))
+  db.events.forEach(e=>add(e.time.slice(0,10),1))
+  const total=Object.values(rows).reduce(([a,b],[x,y])=>[a+x,b+y],[0,0])
+  return ['Дата;Операции;Обмены',...Object.keys(rows).sort().map(k=>k+';'+rows[k].join(';')),'Итого;'+total.join(';')].join('\r\n')
+}
+</script><script>const key='forma-v3'
+const hosted=typeof google!=='undefined' && !!google.script?.run
+const endpoint='https://script.google.com/macros/s/AKfycbzHSEAxa47PLJWgmwUISqP6NY14Z9R2X005luHSS2STQzg3-hTvo07ko8dnM5VetVIr/exec' // URL /exec для автоматического подключения с GitHub Pages
+let conn=null, account=''
+function localRead(){return JSON.parse(localStorage.getItem(key)||'null')||initial()}
+async function request(action,params={}){
+  const q={action,...params}
+  if(conn){
+    if(hosted)return new Promise((resolve,reject)=>{
+      google.script.run.withSuccessHandler(r=>r.error?reject(Error(r.error)):resolve(r))
+        .withFailureHandler(reject).submitOrder({...q,login:account,pin:conn.pin})
+    })
+    const res=await fetch(conn.url,{method:'POST',body:JSON.stringify({...q,login:account,pin:conn.pin}),signal:AbortSignal.timeout(25000)})
+    const data=await res.json()
+    if(data.error)throw Error(data.error)
+    return data
+  }
+  function execute(){
+    const db=localRead()
+    const result=applyAction(db,q,account)
+    if(action!=='read')localStorage.setItem(key,JSON.stringify(db))
+    return {db,result}
+  }
+  return navigator.locks?navigator.locks.request(key,execute):execute()
+}
+</script><script>const palette={'Красный':'#c63a42','Сиреневый':'#a08acd','Белый':'#e0e1e3','Синий':'#305ad6','Чёрный':'#292c34','Бежевый':'#cea982','Зелёный':'#417566','Серый':'#9ca4b0'}
+let serial=0
+function art(v){
+  const id='g'+serial++, c=palette[v.color]||'#999', white=v.color==='Белый', accent=white?'#868b95':c
+  const runner=v.art==='runner', low=v.art==='low', fill='url(#'+id+')'
+  const sneaker=`<g transform="translate(4,1) rotate(-5 150 91)" stroke-linejoin="round">
+  <path fill="#32353e" d="M23 109Q28 127 42 128L93 129L107 126L133 130Q246 140 279 114L278 105Z"/>
+  <path fill="#faf9f5" stroke="#c6c7c9" d="M21 88Q15 110 27 120L97 124L113 121Q235 139 279 112Q289 97 265 93Z"/>
+  <path fill="${fill}" stroke="#252934" stroke-opacity=".23" d="M23 99Q18 91 27 74L31 46Q35 38 46 41Q82 65 104 45L130 26Q138 21 144 31L150 43L211 79Q278 89 277 103Q252 119 158 109L80 101Z"/>
+  <path fill="#131927" opacity=".75" d="M38 43Q51 40 67 47Q86 53 125 31Q89 71 38 43"/>
+  <path fill="none" stroke="${accent}" stroke-width="6" d="M34 54L27 33L37 32L42 46"/>
+  <path fill="#fff" opacity=".38" d="M30 57Q61 74 82 70L127 46L208 84L181 107L79 99L24 88Z"/>
+  <path fill="url(#mesh${id})" d="M40 67L98 62L142 44L215 82L260 92L253 105L72 99Z"/>
+  <path fill="${fill}" stroke="#0002" d="M23 94L31 59L57 68L79 101ZM178 110Q195 87 219 83Q269 88 277 103Q242 116 178 110"/>
+  <path fill="none" stroke="#0003" stroke-dasharray="2 2" d="M32 63L55 72L71 99M185 110Q204 84 229 87"/>
+  ${runner?`<path fill="#f5f7ff" d="M46 76Q90 103 147 55L163 64L108 100L140 94L179 70L189 76L150 105L83 99Z"/>
+  <path fill="${accent}" d="M26 92L113 105L80 114L22 109Z"/><path fill="#242a38" d="M31 98L81 106L40 106Z"/>`:
+  low?'<path fill="#fafafa" d="M190 111Q206 80 226 85Q274 91 278 104L253 114Z"/>':
+  `<path fill="${accent}" d="M74 91L119 57L148 63L109 93L154 78L168 85L107 103Z"/>
+  <path fill="#212938" d="M31 50L52 59L49 71L29 63Z"/>`}
+  <path stroke="${accent}" stroke-width="10" d="M115 48L198 85"/>
+  <path stroke="#f5f5f3" stroke-linecap="round" stroke-width="4" d="M123 53l15 -11M136 59l15 -11M149 65l15 -11M162 71l15 -11M175 77l15 -11M188 83l15 -11"/>
+  <path fill="none" stroke="#272d3630" d="M25 114Q82 113 150 122T278 108"/>
+  <path stroke="#0002" stroke-width="2" d="M120 115l-5 7m14 -6l-5 7m14 -6l-5 7m14 -6l-5 7"/>
+  </g>`
+  const tee=v.art==='tee'
+  const cloth=`<g stroke="#0002" fill="${fill}">
+  <path d="M128 17L92 30L${tee?'65 74L94 89L105 72':'52 123L75 134L104 69'}L101 146H199L196 69L${tee?'206 89L235 74':'225 134L248 123'}L208 30L172 17Z"/>
+  <path d="M128 17Q149 49 172 17Q150 10 128 17" fill="#0007"/>
+  <path d="M92 31L104 69M208 31L196 69M101 137H199" fill="none"/>
+  ${v.art==='hood'?'<path d="M116 22Q119 -5 150 4Q181 -5 184 22L150 43Z"/><path d="M123 20Q150 9 177 20L150 39Z" fill="#0005"/><path d="M125 91H175L186 122H114Z"/><path stroke="white" d="M142 37v34M158 37v31"/>':''}
+  <path fill="#fff" stroke="none" d="M166 57h15l-3 4h-15zm-4 6h12l-3 4h-12z"/></g>`
+  return `<svg viewBox="0 0 310 160" aria-hidden="true"><defs>
+  <linearGradient id="${id}" x2="0.3" y2="1"><stop stop-color="${c}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="#191e29"/></linearGradient>
+  <pattern id="mesh${id}" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#0003"/></pattern>
+  <radialGradient id="s${id}"><stop stop-opacity=".23"/><stop offset="1" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="155" cy="138" rx="135" ry="10" fill="url(#s${id})"/>${v.category==='Обувь'?sneaker:cloth}</svg>`
+}
+</script><script>const $=s=>document.querySelector(s), main=$('main'), modal=$('dialog')
+const money=n=>Math.abs(n).toLocaleString('ru-RU')+' ₽'
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const paths=[
+'M3 7h18l-4-4m4 14H3l4 4',
+'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+'M5 21V3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2zM9 10h6M9 14h4',
+'M3 4v6h6M3 10a9 9 0 1 1 2 8M12 7v6l4 2',
+'M3 6a9 3 0 1 0 18 0a9 3 0 1 0-18 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0',
+'M3 12h18m-7-7 7 7-7 7','M5 12l4 4L19 6','M6 6l12 12M18 6 6 18']
+function icon(i){return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'}
+const tabs=['Обмен','Каталог','Чеки','История']
+let db, tab=0, id='1038', sku='F20-42', busy=false, filter='Все'
+const item=k=>db.stock.find(v=>v.sku===k), receipt=()=>db.sales.find(s=>s.id===id)
+const done=k=>db.events.some(e=>e.id===k)
+const details=v=>esc(v.name)+' · '+esc(v.color)+' · '+esc(v.size)
+const amount=d=>d>0?'К доплате':d<0?'К возврату':'Без доплаты'
+let cart=[], orderId=''
+const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),n=>n.toString(16).padStart(2,'0')).join('')
+function render(){
+  document.body.className=''
+  $('#exit').innerText=account+' · Выйти'
+  if(account==='admin'&&tabs.length===4)tabs.push('Модели')
+  $('nav').innerHTML=tabs.map((t,i)=>`<button class="${tab===i?'active':''}" onclick="tab=${i};render()">${icon(i)}${t}</button>`).join('')
+  $('#mode').innerHTML=icon(4)+(conn?'Google Таблицы':'Локально')
+  main.innerHTML=`<div class="row title"><h1>${['Обмен товара','Каталог и остатки','Чеки продаж','История обменов','Справочник моделей'][tab]}</h1>
+  <button class="outline" onclick="${conn?'refresh()':'resetDemo()'}">${icon(3)}${conn?'Обновить':'Сбросить демо'}</button></div>`
+  if(!conn&&account!=='admin')$('.title button').remove()
+  if(tab===1)main.innerHTML+='<button class="primary cart" onclick="basket()">Корзина · '+cart.length+' &nbsp; '+money(cart.reduce((sum,v)=>sum+v.price,0))+'</button>'
+  if(tab===4)return directory()
+  if(tab===3)main.innerHTML+='<button class="outline export" onclick="downloadReport()">Отчёт CSV за период</button>'
+  if(!tab) return checkout()
+  if(tab===1||tab===2)main.innerHTML+='<input class="search" placeholder="Поиск по названию, цвету или чеку" oninput="search(this.value)">'
+  if(tab===1){
+    main.innerHTML+='<div class="choices">'+['Все','Обувь','Одежда'].map(x=>`<button class="${filter===x?'chosen':''}" onclick="filter='${x}';render()">${x}</button>`).join('')+'</div><div class="grid">'+db.stock.map((v,i)=>{
+      if(filter!=='Все'&&v.category!==filter || db.stock.findIndex(x=>x.name===v.name&&x.color===v.color)!==i)return ''
+      return `<section><div class="pic">${art(v)}</div><h3>${esc(v.name)} · ${esc(v.color)}</h3><b>${money(v.price)}</b><p>Выберите размер · остаток, шт.</p><div class="choices">${db.stock.filter(x=>x.name===v.name&&x.color===v.color).map(x=>`<button class="${x.qty?'':'zero'}" onclick="choose(${db.stock.indexOf(x)})">${esc(x.size)}<br><b>${x.qty}</b></button>`).join('')}</div></section>`
+    }).join('')+'</div>'
+  }else if(tab===2){
+    main.innerHTML+='<section>'+db.sales.map((s,i)=>`<div class="line"><b>№ ${esc(s.id)}</b><span>${esc(s.date)}${s.order?'<br>Заказ '+esc(s.order.slice(-6)):''}</span><div>${details(item(s.sku))}</div><b>${money(s.paid)}</b><button class="outline" onclick="openSale(${i})">${done(s.id)?'Обменён':'Выбрать'} ${icon(5)}</button></div>`).join('')+'</section>'
+  }else{
+    main.innerHTML+='<section>'+([...db.events].reverse().map(e=>`<div class="line"><b>№ ${esc(e.id)}</b><span>${new Date(e.time).toLocaleString('ru-RU')}</span><div>+1 &nbsp; ${details(item(e.from))}<br>−1 &nbsp; ${details(item(e.to))}</div><b>${amount(e.diff)} · ${money(e.diff)}</b></div>`).join('')||'Здесь появятся завершённые обмены.')+'</section>'
+  }
+}
+function openSale(i){
+  const s=db.sales[i]; id=s.id
+  const a=item(s.sku)
+  sku=db.stock.find(x=>x.category===a.category && x.name!==a.name && x.size===a.size).sku
+  tab=0;render()
+}
+function pick(i){sku=db.stock[i].sku;tab=0;render()}
+function selectVariant(field,val){
+  const b=item(sku)
+  const options=db.stock.filter(v=>v.name===(field==='name'?val:b.name) && (field!=='color'||v.color===val) && (field!=='size'||v.color===b.color))
+  const size=field==='size'?val:b.size
+  sku=(options.find(x=>x.size===size)||options.find(x=>x.size==='M'||x.size==='42')||options[0]).sku
+  render()
+}
+function checkout(){
+  const s=receipt(), a=item(s.sku), b=item(sku), diff=b.price-s.paid
+  const variants=db.stock.filter(v=>v.name===b.name)
+  const colors=[...new Set(variants.map(v=>v.color))]
+  const reason=done(id)?'По этому чеку уже выполнен обмен. Выберите другой чек.':a===b?'Выберите другой товар, размер или цвет.':!b.qty?'Нет в наличии. Продажа и остатки не изменены.':''
+  const product=(v,price)=>`<div class="pic"><small>${esc(v.sku)}</small>${art(v)}</div><div class="row product"><b>${esc(v.name)}</b><b>${money(price)}</b></div>`
+  const dot=c=>`<i class="dot" style="background:${palette[c]||'#999'}"></i>`
+  main.innerHTML+=`<div class="pair"><section>
+  <h2><em>1</em>Возврат по чеку</h2>
+  <select aria-label="Чек" onchange="openSale(this.selectedIndex)">${db.sales.map(x=>`<option ${x===s?'selected':''}>Чек № ${esc(x.id)} от ${esc(x.date)}${done(x.id)?' · обменён':''}</option>`).join('')}</select>
+  ${product(a,s.paid)}
+  <div class="row spec"><span>Цвет</span><b>${dot(a.color)}${esc(a.color)}</b></div>
+  <div class="row spec"><span>Размер</span><b>${esc(a.size)}</b></div>
+  <div class="row stock"><span>На складе</span><b>${a.qty} шт. ${reason?'':'<mark>+1</mark>'}</b></div></section>
+  <div class="swap">${icon(0)}</div>
+  <section><h2><em>2</em>Товар на замену</h2>
+  <select aria-label="Модель" onchange="selectVariant('name',this.value)">${[...new Set(db.stock.map(v=>v.name))].map(n=>`<option ${n===b.name?'selected':''}>${esc(n)}</option>`).join('')}</select>
+  ${product(b,b.price)}
+  <div class="row spec"><span>Цвет · ${esc(b.color)}</span><div class="choices">${colors.map(c=>`<button aria-label="${esc(c)}" title="${esc(c)}" class="swatch ${c===b.color?'on':''}" onclick="selectVariant('color',this.title)">${dot(c)}</button>`).join('')}</div></div>
+  <div class="row spec sizes"><span>Размер</span><div class="choices">${variants.filter(x=>x.color===b.color).map(x=>`<button onclick="selectVariant('size',this.textContent)" class="${x===b?'chosen ':''}${x.qty?'':'zero'}">${esc(x.size)}</button>`).join('')}</div></div>
+  <div class="row stock"><span>На складе</span><b>${b.qty} шт. ${reason?'':'<mark class="minus">−1</mark>'}</b></div></section></div>
+  <section class="total"><div>${reason?`<b class="warning">${reason}</b>`:`<span>${money(b.price)} − ${money(s.paid)}</span><h2>${amount(diff)} <strong>${money(diff)}</strong></h2>`}</div>
+  <button class="primary" ${reason?'disabled':''} onclick="confirmDeal()">Оформить обмен ${icon(5)}</button></section>`
+}
+function show(title,content){
+  modal.innerHTML=`<div class="row"><h2>${title}</h2><button aria-label="Закрыть" onclick="modal.close()">${icon(7)}</button></div>${content}`
+  if(!modal.open)modal.showModal()
+}
+function confirmDeal(){
+  const s=receipt(), b=item(sku), d=b.price-s.paid
+  show('Подтвердите обмен',`<p>Чек № ${esc(id)}</p>+1 &nbsp; ${details(item(s.sku))}<br>−1 &nbsp; ${details(b)}<h3>${amount(d)} · ${money(d)}</h3><button class="primary" onclick="commit()">Подтвердить ${icon(6)}</button>`)
+}
+function resetDemo(){
+  if(account!=='admin'||conn)return
+  show('Сбросить демо?','<p>Локальная история будет удалена, остатки вернутся к исходным значениям.</p><button class="primary" onclick="localStorage.removeItem(key);location.reload()">Сбросить</button>')
+}
+function settings(){show("Хранилище",conn?"Google Таблицы":"Данные в браузере. Для подключения Google Таблиц выйдите и укажите адрес при входе.")}
+async function perform(fn){
+  if(busy)return
+  busy=true;modal.oncancel=e=>e.preventDefault()
+  modal.innerHTML='Обработка…'
+  if(!modal.open)modal.showModal()
+  try{await fn()}catch(e){show('Ошибка',`<p>${esc(e.message)}</p>Проверьте данные и обновите историю перед повторной попыткой.`)}
+  finally{busy=false;modal.oncancel=null}
+}
+function refresh(){
+  return perform(async()=>{db=(await request('read')).db;render();modal.close()})
+}
+function commit(){
+  return perform(async()=>{
+    db=(await request('exchange',{id,sku,price:item(sku).price})).db
+    const e=db.events.find(x=>x.id===id)
+    render()
+    show('Обмен оформлен',`<p>Чек № ${esc(id)} · ${amount(e.diff)} ${money(e.diff)}</p>
+    ${details(item(e.from))} · ${item(e.from).qty-1} → ${item(e.from).qty} шт.<br>
+    ${details(item(e.to))} · ${item(e.to).qty+1} → ${item(e.to).qty} шт.<p></p><button class="primary" onclick="modal.close();tab=3;render()">Открыть историю</button>`)
+  })
+}
+window.addEventListener('storage',e=>{if(!conn&&e.key===key)location.reload()})
+loginPage()
+function choose(i){
+  const v=db.stock[i]
+  const available=v.qty-cart.filter(x=>x.sku===v.sku).length
+  show(esc(v.name),`<div class="pic">${art(v)}</div><p>${esc(v.color)} · размер ${esc(v.size)} · ${money(v.price)}</p>
+  <button class="primary" ${available<1||cart.length>=50?'disabled':''} onclick="cart.push(db.stock[${i}]);orderId=newId();modal.close();updateBasket()">${available<1?'Нет свободных единиц':cart.length>=50?'Лимит 50 товаров':'Добавить в корзину'}</button>
+  <button class="outline secondary" onclick="modal.close();pick(${i});window.scrollTo(0,0)">Выбрать для обмена</button>`)
+}
+function updateBasket(){
+  $('.cart').textContent='Корзина · '+cart.length+'    '+money(cart.reduce((n,x)=>n+x.price,0))
+}
+function basket(){
+  show('Корзина',cart.length?cart.map((v,i)=>`<div class="row basketline"><div>${details(v)}<br><b>${money(v.price)}</b></div><button aria-label="Удалить" onclick="cart.splice(${i},1);orderId=newId();updateBasket();basket()">${icon(7)}</button></div>`).join('')+`<p>Хранилище · ${conn?'Google Таблицы':'этот браузер'}</p><button class="primary" onclick="placeOrder()">Оформить заказ · ${money(cart.reduce((n,v)=>n+v.price,0))}</button>`:'<p>Нажмите на размер товара в каталоге, чтобы добавить его в корзину.</p>')
+}
+function placeOrder(){
+  perform(async()=>{
+    const r=await request('order',{order:orderId,items:cart.map(({sku,price})=>({sku,price}))})
+    db=r.db
+    const sales=db.sales.filter(s=>s.order===orderId)
+    cart=[];tab=2;render();window.scrollTo(0,0)
+    show(esc(r.result),'<p>Заказ '+orderId.slice(-6)+' · '+(conn?'Google Таблицы':'этот браузер')+'</p>'+sales.map(s=>'<p>Чек № '+esc(s.id)+' · '+details(item(s.sku))+' · '+money(s.paid)+'</p>').join('')+'<button class="primary" onclick="modal.close()">К чекам</button>')
+  })
+}
+function search(q){
+  for(const el of document.querySelectorAll('.grid section,.line,.record'))el.hidden=!el.textContent.toLowerCase().includes(q.trim().toLowerCase())
+}
+function loginPage(){
+  document.body.className='login'
+  main.innerHTML=`<section class="welcome"><div><h1>Обмен товара</h1><p>Магазин одежды и обуви</p></div>${art(initial().stock[15])}</section>
+  <section><h2>Вход в систему</h2><form onsubmit="event.preventDefault();signIn(this)">
+  <label>Пользователь<select name="user"><option value="seller">Продавец · seller</option><option value="admin">Администратор · admin</option></select></label>
+  <label>Пароль<input required type="password" name="pin" autocomplete="current-password"></label>
+  <details ${hosted?'hidden':''} ${!hosted&&(endpoint||localStorage.getItem('sheetsURL'))?'open':''}><summary>Подключить Google Таблицы</summary><input type="url" name="url" value="${hosted?'':esc(endpoint||localStorage.getItem('sheetsURL')||'')}" placeholder="Адрес Google Apps Script …/exec"></details>
+  <button class="primary">Войти ${icon(5)}</button><p>${hosted?'Google Таблицы · используйте пароли проекта':'Для демо очистите адрес таблицы · seller / 1234 · admin / 4321'}</p></form></section>`
+}
+function signIn(f){
+  perform(async()=>{
+    account=f.user.value
+    const url=f.url.value.trim(),pin=f.pin.value
+    if(url&&!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url))throw Error('Проверьте адрес Google Apps Script')
+    conn=hosted||url?{url,pin}:null
+    if(!conn&&pin!==({seller:'1234',admin:'4321'})[account])throw Error('Неверный пароль')
+    db=(await request('read')).db
+    if(!hosted){
+      if(url)localStorage.setItem('sheetsURL',url)
+      else localStorage.removeItem('sheetsURL')
+    }
+    render();modal.close()
+  })
+}
+function directory(){
+  main.innerHTML+=`<div class="row tools"><button class="primary" onclick="editProduct()">Добавить модель</button><label class="outline">Импорт CSV<input type="file" accept=".csv" hidden onchange="importFile(this)"></label></div>
+  <input class="search" placeholder="Поиск по коду или названию" oninput="search(this.value)">
+  <section>${db.products.map((p,i)=>`<div class="record line"><b>${esc(p.code)}</b><div>${esc(p.name)}</div>${money(p.price)}<button class="outline" onclick="editProduct(${i})">Изменить</button></div>`).join('')}</section>`
+}
+function importFile(input){
+  if(input.files.length)input.files[0].text().then(text=>saveProducts('import',text))
+}
+function saveProducts(action,text){
+  perform(async()=>{
+    const r=await request(action,{text})
+    db=r.db;render()
+    show('Справочник', '<p style="white-space:pre-line">'+esc(r.result)+'</p>')
+  })
+}
+function editProduct(i){
+  const v=db.products[i]
+  show(v?'Изменить модель':'Добавить обувь',`<form onsubmit="event.preventDefault();saveProducts('${v?'edit':'add'}',['code;name;price',[this.code.value,this.titleField.value,this.price.value].join(';')].join(String.fromCharCode(10)))">
+  <label>Код<input required pattern="[A-Z][A-Z0-9]{0,15}" name="code" value="${v?esc(v.code):''}" ${v?'readonly':''}></label>
+  <label>Название<input required name="titleField" value="${v?esc(v.name):''}"></label>
+  <label>Цена, ₽<input required type="number" min="1" name="price" value="${v?v.price:''}"></label><button class="primary">Сохранить</button></form>`)
+}
+function downloadReport(){
+  show('Отчёт за период',`<form onsubmit="event.preventDefault();saveReport(this)">
+  <label>С<input type="date" name="start" required value="2026-12-01"></label>
+  <label>По<input type="date" name="end" required value="${new Date().toISOString().slice(0,10)}"></label>
+  <p>Операции включают продажи и обмены. Даты обменов по UTC.</p><button class="primary">Скачать CSV</button></form>`)
+}
+function saveReport(f){
+  try{
+    const csv=report(db,f.start.value,f.end.value)
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}))
+    a.download='report.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);modal.close()
+  }catch(e){alert(e.message)}
+}
+</script></body></html>
